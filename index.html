@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Research-use nomogram calculator for 2-year recurrent lumbar disc herniation after PELD.">
+  <title>Hang He | Nomogram for rLDH After PELD</title>
+  <style>
+    :root {
+      --ink:#202a2f; --muted:#627078; --line:#d5dde1; --blue:#416b7c;
+      --blue-dark:#315663; --pale:#edf3f4; --paper:#ffffff; --page:#f5f7f7;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--page); }
+    .shell { width:min(1120px,calc(100% - 32px)); margin:32px auto; background:var(--paper); border:1px solid var(--line); }
+    header { padding:28px 34px 22px; border-bottom:1px solid var(--line); }
+    .kicker { margin:0 0 8px; color:var(--blue); font-size:12px; font-weight:700; text-transform:uppercase; }
+    h1 { margin:0 0 10px; font-size:28px; line-height:1.2; letter-spacing:0; }
+    header p { max-width:850px; margin:0; color:var(--muted); line-height:1.5; }
+    .main { display:grid; grid-template-columns:1.4fr 1fr; }
+    .form { padding:28px 34px 30px; border-right:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; }
+    label { display:block; margin-bottom:7px; font-size:13px; font-weight:700; }
+    input,select { width:100%; padding:11px 12px; border:1px solid #b8c7cc; font:15px Arial,sans-serif; color:var(--ink); background:#fff; }
+    input:focus,select:focus { outline:2px solid #b9d0d9; border-color:var(--blue); }
+    .result { padding:30px 32px; background:var(--pale); display:flex; flex-direction:column; justify-content:center; }
+    .eyebrow { color:var(--muted); font-size:11px; font-weight:700; text-transform:uppercase; }
+    .risk { margin:7px 0 13px; color:var(--blue-dark); font-size:64px; font-weight:700; line-height:1; }
+    .meter { height:10px; margin:5px 0 18px; background:#d6e0e3; }
+    .meter span { display:block; width:0; height:100%; background:var(--blue); transition:width .2s; }
+    .detail { color:var(--muted); font-size:13px; line-height:1.6; }
+    .model { padding:18px 34px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.55; }
+    .model strong { color:var(--ink); }
+    footer { padding:16px 34px; border-top:1px solid var(--line); font-size:11px; color:var(--muted); line-height:1.5; }
+    footer strong { color:var(--ink); }
+    @media(max-width:800px) {
+      .shell { width:100%; margin:0; border-left:0; border-right:0; }
+      .main { grid-template-columns:1fr; }
+      .form { border-right:0; border-bottom:1px solid var(--line); }
+      .grid { grid-template-columns:1fr; }
+      .risk { font-size:54px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="kicker">Hang He · Research calculator</p>
+      <h1>Nomogram for rLDH After PELD</h1>
+      <p>Updated five-predictor model for estimating the probability of recurrent lumbar disc herniation within 2 years after percutaneous endoscopic lumbar discectomy.</p>
+    </header>
+
+    <div class="main">
+      <section class="form" aria-label="Patient predictors">
+        <div class="grid">
+          <div>
+            <label for="age">Age, years</label>
+            <input id="age" type="number" min="10" max="90" step="1" value="55">
+          </div>
+          <div>
+            <label for="bmi">BMI, kg/m²</label>
+            <input id="bmi" type="number" min="15" max="40" step="0.1" value="25">
+          </div>
+          <div>
+            <label for="modic">Modic change</label>
+            <select id="modic">
+              <option value="0">No Modic change</option>
+              <option value="1">Type I</option>
+              <option value="2" selected>Type II</option>
+              <option value="3">Type III</option>
+            </select>
+          </div>
+          <div>
+            <label for="pf">Pfirrmann grade</label>
+            <select id="pf">
+              <option value="1">Grade I</option>
+              <option value="2">Grade II</option>
+              <option value="3">Grade III</option>
+              <option value="4" selected>Grade IV</option>
+              <option value="5">Grade V</option>
+            </select>
+          </div>
+          <div>
+            <label for="srom">Sagittal range of motion, degrees</label>
+            <input id="srom" type="number" min="0" max="35" step="0.1" value="10">
+          </div>
+        </div>
+      </section>
+
+      <aside class="result" aria-live="polite">
+        <div class="eyebrow">Predicted 2-year recurrence probability</div>
+        <div class="risk" id="risk">0.0%</div>
+        <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+        <div class="detail" id="detail"></div>
+      </aside>
+    </div>
+
+    <section class="model">
+      <strong>Model version 1.0 · June 2026.</strong>
+      The model was updated using the development and temporal-validation cohorts and evaluated in an independent geographic cohort. All calculations are performed locally in the browser; entered values are not transmitted or stored.
+    </section>
+
+    <footer>
+      <strong>Research use only.</strong> This exploratory model requires further prospective multicenter validation. Its output may support risk communication and follow-up planning but should not determine revision surgery or replace clinical judgment.
+    </footer>
+  </main>
+
+  <script>
+    const modic = {0:0, 1:1.78151010511309, 2:1.22334704661958, 3:-0.185517956599365};
+    const pf = {1:0, 2:0.704227065597902, 3:1.59495898254222, 4:2.76803131540998, 5:3.24756926529131};
+
+    function calculateRisk() {
+      const age = Number(document.getElementById('age').value);
+      const bmi = Number(document.getElementById('bmi').value);
+      const srom = Number(document.getElementById('srom').value);
+      const modicType = Number(document.getElementById('modic').value);
+      const pfirrmann = Number(document.getElementById('pf').value);
+
+      const lp = -12.738390088576
+        + 0.0325633335780231 * age
+        + 0.178335023322591 * bmi
+        + modic[modicType]
+        + pf[pfirrmann]
+        + 0.186171762741447 * srom;
+      const probability = 1 / (1 + Math.exp(-lp));
+      const percent = 100 * probability;
+
+      document.getElementById('risk').textContent = percent.toFixed(1) + '%';
+      document.getElementById('meter').style.width = Math.min(100, percent) + '%';
+      document.getElementById('detail').innerHTML =
+        'Linear predictor: ' + lp.toFixed(3) + '<br>' +
+        'Inputs are processed on this device only.';
+    }
+
+    document.querySelectorAll('input,select').forEach(element => {
+      element.addEventListener('input', calculateRisk);
+      element.addEventListener('change', calculateRisk);
+    });
+    calculateRisk();
+  </script>
+</body>
+</html>
