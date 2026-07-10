@@ -1,0 +1,9 @@
+{
+  "age_years": 55,
+  "bmi_kg_m2": 25,
+  "modic_change": "Type II",
+  "pfirrmann_grade": "IV",
+  "srom_degrees": 10,
+  "expected_predicted_probability_percent": 34.6,
+  "note": "Example used for calculator verification. No real patient data are included."
+}

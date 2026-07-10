@@ -17,6 +17,9 @@
     .kicker { margin:0 0 8px; color:var(--blue); font-size:12px; font-weight:700; text-transform:uppercase; }
     h1 { margin:0 0 10px; font-size:28px; line-height:1.2; letter-spacing:0; }
     header p { max-width:850px; margin:0; color:var(--muted); line-height:1.5; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .links a { display:inline-block; padding:8px 11px; border:1px solid var(--line); color:var(--blue-dark); text-decoration:none; font-size:12px; font-weight:700; background:#fff; }
+    .links a:hover { border-color:var(--blue); background:#f8fbfc; }
     .main { display:grid; grid-template-columns:1.4fr 1fr; }
     .form { padding:28px 34px 30px; border-right:1px solid var(--line); }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; }
@@ -48,6 +51,12 @@
       <p class="kicker">Hang He · Research calculator</p>
       <h1>Nomogram for rLDH After PELD</h1>
       <p>Updated five-predictor model for estimating the probability of recurrent lumbar disc herniation within 2 years after percutaneous endoscopic lumbar discectomy.</p>
+      <nav class="links" aria-label="Model documentation">
+        <a href="https://github.com/Hang0418/Nomogram/blob/main/MODEL_CARD.md">Model card</a>
+        <a href="https://github.com/Hang0418/Nomogram/blob/main/FORMULAS.md">Formulas</a>
+        <a href="https://github.com/Hang0418/Nomogram/blob/main/DISCLAIMER.md">Disclaimer</a>
+        <a href="https://github.com/Hang0418/Nomogram">GitHub repository</a>
+      </nav>
     </header>
 
     <div class="main">
