@@ -30,15 +30,15 @@ The calculator uses five routinely available predictors:
 
 ## Model Used By The Calculator
 
-The online calculator uses the clinically constrained updated model. The model keeps the same five predictors as the original published nomogram and re-estimates the coefficients using the development and temporal-validation cohorts. It was then evaluated in an independent geographic-validation cohort.
+The online calculator uses the clinically constrained updated model. The model keeps the same five predictors as the original published nomogram and re-estimates the coefficients using the development and temporal-validation cohorts. It was then evaluated in an independent second-centre cohort within the same regional healthcare environment.
 
 The calculator does not use patient-level data and does not send entered values to a server. All calculations are performed locally in the browser.
 
 ## Important Limitations
 
-This is a research-use risk-estimation tool. It may support individualized risk communication and follow-up planning after PELD, but it should not determine revision surgery or replace clinical judgment.
+This is a research-use risk-estimation tool intended to support individualised risk communication and postoperative follow-up planning. Residual underprediction remained at the point-estimate level, and individual absolute-risk estimates remain uncertain.
 
-Further prospective multicenter validation is needed before routine clinical implementation.
+The model should not be used to establish indications for fusion, revision surgery, or other invasive treatment. Broader multicentre external validation and prospective impact studies are required before routine clinical implementation.
 
 ## Citation
 

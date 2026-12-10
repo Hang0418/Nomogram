@@ -105,12 +105,14 @@
     </div>
 
     <section class="model">
-      <strong>Model version 1.0 · June 2026.</strong>
-      The model was updated using the development and temporal-validation cohorts and evaluated in an independent geographic cohort. All calculations are performed locally in the browser; entered values are not transmitted or stored.
+      <strong>Calculator version v1.1.0 · December 2026.</strong>
+      The model was updated using the development and temporal validation cohorts (D1+D2) and evaluated in an independent second-centre cohort (D3) within the same regional healthcare environment. All calculations are performed locally in the browser; entered values are not transmitted or stored.
     </section>
 
     <footer>
-      <strong>Research use only.</strong> This exploratory model requires further prospective multicenter validation. Its output may support risk communication and follow-up planning but should not determine revision surgery or replace clinical judgment.
+      <strong>Research use only.</strong> Individual absolute-risk estimates remain uncertain.
+      This model may support research-based risk communication and follow-up planning but should not determine indications for fusion, revision surgery, or other invasive treatment.
+      Broader multicentre external validation and prospective impact studies are required before routine clinical implementation.
     </footer>
   </main>
 
@@ -119,6 +121,20 @@
     const pf = {1:0, 2:0.704227065597902, 3:1.59495898254222, 4:2.76803131540998, 5:3.24756926529131};
 
     function calculateRisk() {
+      const inputs = ['age', 'bmi', 'srom'].map(id => document.getElementById(id));
+      const invalid = inputs.some(input =>
+        input.value.trim() === '' ||
+        !Number.isFinite(Number(input.value)) ||
+        !input.checkValidity()
+      );
+      if (invalid) {
+        document.getElementById('risk').textContent = '—';
+        document.getElementById('meter').style.width = '0%';
+        document.getElementById('detail').textContent =
+          'Please enter valid values within the displayed input ranges.';
+        return;
+      }
+
       const age = Number(document.getElementById('age').value);
       const bmi = Number(document.getElementById('bmi').value);
       const srom = Number(document.getElementById('srom').value);

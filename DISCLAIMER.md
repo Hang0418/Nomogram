@@ -8,4 +8,6 @@ The calculated risk estimate should not be used as the sole basis for clinical d
 
 The updated model requires further prospective multicenter external validation before routine clinical implementation.
 
+The model estimates recurrence risk after PELD but does not estimate comparative treatment benefits between PELD and fusion. Predicted recurrence risk should not be used independently to establish indications for fusion or revision surgery.
+
 No patient-level data are stored in this repository. The calculator runs locally in the browser and does not transmit entered values to a server.
